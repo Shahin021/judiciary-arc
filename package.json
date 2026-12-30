@@ -1,0 +1,32 @@
+{
+  "name": "judiciary-arc-public",
+  "version": "0.9.0-preview.2",
+  "private": false,
+  "description": "Standalone SDK, evidence verifier (judiciary-verify-v5), attribution reference library, and research documentation for Judiciary Arc.",
+  "type": "module",
+  "bin": {
+    "judiciary-verify": "./cli/verify.mjs"
+  },
+  "exports": {
+    "./sdk": {
+      "import": "./sdk/index.mjs",
+      "types": "./sdk/index.d.ts"
+    },
+    "./verifier": "./dist/verifier.mjs"
+  },
+  "scripts": {
+    "verify": "node cli/verify.mjs examples/evidence-arcbounty-4.json",
+    "verify:funding-only": "node cli/verify.mjs examples/evidence-synthetic-funding-only.json",
+    "verify:live": "node cli/verify.mjs examples/evidence-arcbounty-4.json --rpc https://rpc.drpc.mainnet.arc.io",
+    "verify:tampered": "node cli/verify.mjs examples/evidence-arcbounty-4-tampered-balanced.json",
+    "example:offline": "node examples/01-verify-offline.mjs",
+    "example:sdk": "node examples/02-sdk-client.mjs",
+    "test": "node --test test/verify.test.mjs"
+  },
+  "dependencies": {
+    "zod": "^3.24.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

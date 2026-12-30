@@ -1,0 +1,53 @@
+--- a/oracle/payments.js
++++ b/oracle/payments.js
+@@ -158,13 +158,14 @@
+  * @param {object}   deps
+  * @param {object}   deps.provider          ethers provider
+  * @param {object}   deps.cfg               from readConfig()
++ * @param {Function} [deps.attributionResolver] optional read-only advisory hook (never changes payer/scoring)
+  * @param {string}   txHash
+  * @param {string}   payTo                  the agent's own address, from the identity registry
+  * @returns {Promise<{payer: string, amount: bigint, blockNumber: number, settledAt: number, txHash: string}>}
+  *          settledAt is the block's timestamp in ms, not the time this ran.
+  * @throws {PaymentError}
+  */
+-async function verifyPayment({ provider, cfg }, txHash, payTo) {
++async function verifyPayment({ provider, cfg, attributionResolver = null }, txHash, payTo) {
+   if (typeof txHash !== 'string' || !/^0x[0-9a-fA-F]{64}$/.test(txHash)) {
+     throw new PaymentError('bad_tx_hash', 'payment.txHash must be a 32-byte hex string');
+   }
+@@ -273,7 +274,7 @@
+     throw new PaymentError('rpc_error', 'block timestamp unavailable');
+   }
+ 
+-  return {
++  const verified = {
+     payer,
+     amount,
+     // Each qualifying sender's own contribution. `amount` is their total, which is what
+@@ -283,6 +284,25 @@
+     settledAt: block.timestamp * 1000,
+     txHash: txHash.toLowerCase(),
+   };
++
++  // Optional, read-only advisory metadata for escrow-mediated payments (e.g. #86 / #416).
++  // Intentionally NEVER alters `payer`, `amount`, `legs`, caps, or scoring policy.
++  if (typeof attributionResolver === 'function') {
++    try {
++      const advisory = await attributionResolver({ txHash: verified.txHash, payTo, receipt, verified: { ...verified, legs: verified.legs.map(leg => ({ ...leg })) } });
++      if (advisory && typeof advisory === 'object') {
++        verified.attributionAdvisory = advisory;
++      }
++    } catch (err) {
++      // Advisory failure must never break or alter payment verification.
++      verified.attributionAdvisory = {
++        status: 'UNAVAILABLE',
++        error: err && err.message ? String(err.message) : 'advisory failed',
++      };
++    }
++  }
++
++  return verified;
+ }
+ 
+ // Decay weight, as an integer scaled by WEIGHT_SCALE.

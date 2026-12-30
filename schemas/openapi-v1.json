@@ -1,0 +1,1008 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Judiciary Arc Public Economic History API",
+    "version": "1.0.0-rc.5",
+    "description": "Independent, read-only, zero-custody verified economic history API for Arc Mainnet (Chain ID 5042). Anonymous access — no wallet or API key required.",
+    "license": {
+      "name": "CC BY 4.0 (Documentation) / Apache-2.0 (Tooling) — Judiciary Arc"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.example.invalid",
+      "description": "Replace with deployed Judiciary Arc API origin (no API key or wallet required)"
+    }
+  ],
+  "components": {
+    "schemas": {
+      "VerificationStatus": {
+        "type": "string",
+        "enum": [
+          "VERIFIED",
+          "SELF_CONSISTENT",
+          "PARTIAL",
+          "CONFLICTING",
+          "UNKNOWN"
+        ]
+      },
+      "DataClass": {
+        "type": "string",
+        "enum": [
+          "LIVE",
+          "ARCHIVED",
+          "SNAPSHOT",
+          "DEMONSTRATION",
+          "RESEARCH_BASELINE",
+          "UNAVAILABLE"
+        ]
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "PaginationMeta": {
+        "type": "object",
+        "required": [
+          "total",
+          "limit",
+          "nextCursor"
+        ],
+        "properties": {
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "nextCursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "CanonicalJob": {
+        "type": "object",
+        "required": [
+          "id",
+          "protocol",
+          "protocolJobId",
+          "chainId",
+          "status",
+          "isPaid",
+          "grossRewardRaw6",
+          "netPayoutRaw6",
+          "protocolFeeRaw6",
+          "refundRaw6",
+          "verificationStatus",
+          "provenance"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "arcbounty:4"
+          },
+          "protocol": {
+            "type": "string",
+            "example": "arcbounty"
+          },
+          "protocolJobId": {
+            "type": "string",
+            "example": "4"
+          },
+          "chainId": {
+            "type": "integer",
+            "const": 5042
+          },
+          "status": {
+            "type": "string"
+          },
+          "isPaid": {
+            "type": "boolean"
+          },
+          "activityClass": {
+            "type": "string",
+            "enum": [
+              "ORGANIC_CANDIDATE",
+              "FOUNDER_LAUNCH_TASK",
+              "DEMONSTRATION",
+              "PROBE",
+              "UNCLASSIFIED",
+              "UNKNOWN"
+            ]
+          },
+          "dataClass": {
+            "$ref": "#/components/schemas/DataClass"
+          },
+          "freshnessState": {
+            "type": "string",
+            "enum": [
+              "FRESH",
+              "AGING",
+              "STALE",
+              "HISTORICAL_IMMUTABLE",
+              "UNAVAILABLE"
+            ]
+          },
+          "recordedCustomer": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "originalFunder": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "assignedWorker": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "workerAgentId": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "grossRewardRaw6": {
+            "type": "string",
+            "pattern": "^\\d+$",
+            "description": "Exact integer USDC in 6 decimals (1 USDC = 1000000)."
+          },
+          "netPayoutRaw6": {
+            "type": "string",
+            "pattern": "^\\d+$",
+            "description": "Exact integer USDC in 6 decimals."
+          },
+          "protocolFeeRaw6": {
+            "type": "string",
+            "pattern": "^\\d+$",
+            "description": "Exact integer USDC in 6 decimals."
+          },
+          "refundRaw6": {
+            "type": "string",
+            "pattern": "^\\d+$",
+            "description": "Exact integer USDC in 6 decimals."
+          },
+          "verificationStatus": {
+            "$ref": "#/components/schemas/VerificationStatus"
+          },
+          "provenance": {
+            "type": "string"
+          },
+          "observedAtIso": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "VerifyRequest": {
+        "type": "object",
+        "required": [
+          "bundle"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "bundle": {
+            "type": "object",
+            "description": "Judiciary evidence bundle (judiciary-evidence/v2 or v1)."
+          },
+          "providerId": {
+            "type": "string",
+            "enum": [
+              "drpc",
+              "quicknode",
+              "circle-primary",
+              "blockdaemon"
+            ],
+            "description": "Trusted Arc Mainnet RPC provider identifier from administrator allowlist. Arbitrary URLs are rejected."
+          }
+        }
+      },
+      "VerifyResponse": {
+        "type": "object",
+        "required": [
+          "mode",
+          "report"
+        ],
+        "properties": {
+          "mode": {
+            "type": "string"
+          },
+          "report": {
+            "type": "object",
+            "required": [
+              "overallStatus",
+              "assuranceLevel",
+              "trustModel",
+              "independentSourceAuthenticated",
+              "recognizedContractAddressesOnly",
+              "dimensions",
+              "comparisons",
+              "coverage",
+              "checks",
+              "limitations",
+              "merkleInclusionProved"
+            ],
+            "properties": {
+              "overallStatus": {
+                "$ref": "#/components/schemas/VerificationStatus"
+              },
+              "assuranceLevel": {
+                "type": "string",
+                "enum": [
+                  "NONE",
+                  "INTERNAL_MATH_ONLY",
+                  "SELF_CONSISTENT_OFFLINE",
+                  "LIVE_RPC_CONFIRMED",
+                  "CONFLICTING_EVIDENCE"
+                ]
+              },
+              "trustModel": {
+                "type": "string",
+                "enum": [
+                  "UNAUTHENTICATED_OFFLINE",
+                  "APPROVED_LIVE_RPC_TRUST_MODEL",
+                  "CRYPTOGRAPHIC_MERKLE_PROOF"
+                ]
+              },
+              "independentSourceAuthenticated": {
+                "type": "boolean"
+              },
+              "recognizedContractAddressesOnly": {
+                "type": "boolean"
+              },
+              "merkleInclusionProved": {
+                "type": "boolean",
+                "const": false
+              },
+              "dimensions": {
+                "type": "object",
+                "required": [
+                  "FILE_INTEGRITY",
+                  "RECEIPT_CONSISTENCY",
+                  "ECONOMIC_CONSISTENCY",
+                  "IDENTITY_CONSISTENCY",
+                  "RECOGNIZED_CONTRACTS",
+                  "SOURCE_AUTHENTICITY",
+                  "LIVE_RPC_CONFIRMATION",
+                  "CRYPTOGRAPHIC_INCLUSION_PROOF",
+                  "EVIDENCE_COMPLETENESS"
+                ],
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/VerificationStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "description": "Invalid input",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "Resource not found",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/api/v1/snapshots": {
+      "get": {
+        "summary": "List all immutable versioned historical snapshots with isolation mode and entity counts",
+        "responses": {
+          "200": {
+            "description": "Snapshot list"
+          }
+        }
+      }
+    },
+    "/api/v1/snapshots/{snapshotId}": {
+      "get": {
+        "summary": "Inspect metadata and isolated entity counts for a specific historical snapshot",
+        "parameters": [
+          {
+            "name": "snapshotId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Snapshot detail"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/api/v1/data-quality": {
+      "get": {
+        "summary": "Run systematic defensive data quality and accounting consistency checks",
+        "parameters": [
+          {
+            "name": "snapshot",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Data quality report"
+          }
+        }
+      }
+    },
+    "/api/v1/decision-trail": {
+      "get": {
+        "summary": "Read append-only observation decision trail explaining status or total changes",
+        "parameters": [
+          {
+            "name": "jobId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Decision trail entries"
+          }
+        }
+      }
+    },
+    "/api/v1/status": {
+      "get": {
+        "summary": "System status, mode, indexed vs head block lag, freshness, and RPC health",
+        "parameters": [
+          {
+            "name": "snapshot",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Status payload"
+          }
+        }
+      }
+    },
+    "/api/v1/providers": {
+      "get": {
+        "summary": "List trusted public Arc RPC provider IDs accepted by /api/v1/verify",
+        "responses": {
+          "200": {
+            "description": "Allowed provider registry"
+          }
+        }
+      }
+    },
+    "/api/v1/protocols": {
+      "get": {
+        "summary": "List supported and discovered Arc protocols with coverage breakdowns",
+        "parameters": [
+          {
+            "name": "coverage",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Protocol list"
+          }
+        }
+      }
+    },
+    "/api/v1/protocols/{protocol}": {
+      "get": {
+        "summary": "Protocol details and indexed jobs",
+        "parameters": [
+          {
+            "name": "protocol",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Protocol detail"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/api/v1/jobs": {
+      "get": {
+        "summary": "Query canonical economic records with filters and pagination",
+        "parameters": [
+          {
+            "name": "protocol",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "evidence",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/VerificationStatus"
+            }
+          },
+          {
+            "name": "activityClass",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "paidOnly",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated canonical jobs"
+          }
+        }
+      }
+    },
+    "/api/v1/jobs/{protocol}/{jobId}": {
+      "get": {
+        "summary": "Full canonical economic record, roles, lifecycle, refunds, disputes, and evidence reference",
+        "parameters": [
+          {
+            "name": "protocol",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "jobId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Canonical job detail"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/api/v1/wallets/{address}": {
+      "get": {
+        "summary": "Wallet economic overview distinguishing unknown vs indexed addresses",
+        "parameters": [
+          {
+            "name": "address",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^0x[0-9a-fA-F]{40}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Wallet summary"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        }
+      }
+    },
+    "/api/v1/wallets/{address}/history": {
+      "get": {
+        "summary": "Wallet economic history separating wallet vs agent attribution",
+        "parameters": [
+          {
+            "name": "address",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^0x[0-9a-fA-F]{40}$"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Wallet history"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        }
+      }
+    },
+    "/api/v1/wallets/{address}/cross-protocol": {
+      "get": {
+        "summary": "Consolidated cross-protocol economic history for a wallet",
+        "parameters": [
+          {
+            "name": "address",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^0x[0-9a-fA-F]{40}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Cross-protocol summary"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        }
+      }
+    },
+    "/api/v1/agents": {
+      "get": {
+        "summary": "List scoped ERC-8004 agents with wallet-vs-agent comparisons",
+        "responses": {
+          "200": {
+            "description": "Scoped agents list"
+          }
+        }
+      }
+    },
+    "/api/v1/agents/{registry}/{agentId}": {
+      "get": {
+        "summary": "Scoped agent identity profile and temporal bindings",
+        "parameters": [
+          {
+            "name": "registry",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^0x[0-9a-fA-F]{40}$"
+            }
+          },
+          {
+            "name": "agentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Agent profile"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/api/v1/agents/{registry}/{agentId}/history": {
+      "get": {
+        "summary": "Scoped agent attributed job history (excluding unattributed wallet-only jobs)",
+        "parameters": [
+          {
+            "name": "registry",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "agentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Agent history"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/api/v1/transactions/{hash}": {
+      "get": {
+        "summary": "Inspect EIP-7708 vs ERC-20 transaction normalization",
+        "parameters": [
+          {
+            "name": "hash",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^0x[0-9a-fA-F]{64}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Transaction normalization"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/api/v1/settlements/{id}": {
+      "get": {
+        "summary": "Canonical settlement breakdown (gross, fee, net, refund)",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Settlement"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/api/v1/claims/{id}": {
+      "get": {
+        "summary": "Individual economic claim with status and limitations",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Claim"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/api/v1/evidence/{id}": {
+      "get": {
+        "summary": "Downloadable SHA-256 verifiable evidence bundle",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Evidence bundle"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/api/v1/verify": {
+      "post": {
+        "summary": "Independently verify an evidence bundle offline or via allowlisted Arc RPC providerId",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Verification report",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VerifyResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        }
+      }
+    },
+    "/api/v1/analytics/economic-activity": {
+      "get": {
+        "summary": "Aggregated economic activity separated by organic, launch, demo, and probe",
+        "responses": {
+          "200": {
+            "description": "Analytics"
+          }
+        }
+      }
+    },
+    "/api/v1/analytics/concentration": {
+      "get": {
+        "summary": "Exact integer HHI and concentration metrics (net and gross denominators)",
+        "responses": {
+          "200": {
+            "description": "Concentration metrics"
+          }
+        }
+      }
+    },
+    "/api/v1/analytics/cross-protocol": {
+      "get": {
+        "summary": "Ecosystem cross-protocol overlap statistics (zero reported honestly)",
+        "responses": {
+          "200": {
+            "description": "Cross-protocol stats"
+          }
+        }
+      }
+    },
+    "/api/v1/coverage": {
+      "get": {
+        "summary": "Protocol coverage matrix and known data quality issues",
+        "responses": {
+          "200": {
+            "description": "Coverage"
+          }
+        }
+      }
+    },
+    "/api/v1/methodology": {
+      "get": {
+        "summary": "Economic definitions, rule versions, and independence statement",
+        "responses": {
+          "200": {
+            "description": "Methodology"
+          }
+        }
+      }
+    },
+    "/api/v1/research/{slug}": {
+      "get": {
+        "summary": "Reproducible signature research case data (eip7708, job4, agent14)",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "eip7708",
+                "job4",
+                "agent14"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Research case"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/api/v1/reports": {
+      "get": {
+        "summary": "Automated Economic Activity Report export",
+        "parameters": [
+          {
+            "name": "format",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json",
+                "csv",
+                "markdown",
+                "html"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Report payload"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        }
+      }
+    },
+    "/api/v1/search": {
+      "get": {
+        "summary": "Global search across wallets, agents, jobs, txs, and protocols",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Search results"
+          }
+        }
+      }
+    }
+  }
+}

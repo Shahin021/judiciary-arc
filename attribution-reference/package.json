@@ -1,0 +1,36 @@
+{
+  "name": "@judiciary/escrow-attribution-reference",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Self-contained, zero-runtime-dependency, database-free reference library for claim-level escrow payment & beneficiary attribution (TypeScript + JavaScript ESM). NOT published to npm yet.",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "examples",
+    "fixtures",
+    "tests",
+    "licenses",
+    "README.md",
+    "LIMITATIONS.md",
+    "PROPOSED-RFC.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node tests/run-all.mjs && node tests/virtuals-acp-v3.mjs",
+    "example": "node examples/resolve-beneficiary.mjs",
+    "demo:sigvara": "node tests/sigvara-comparison.mjs",
+    "demo:multichain": "node tests/multichain-check.mjs",
+    "demo:independent": "node tests/independent-protocol.mjs",
+    "demo:virtuals": "node tests/virtuals-acp-v3.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

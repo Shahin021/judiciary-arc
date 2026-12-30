@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "judiciary-evidence/v2",
+  "id": "ev-synthetic-unsupported-protocol",
+  "subjectType": "JOB",
+  "subjectId": "unknownproto:1",
+  "protocol": "unknownproto",
+  "protocolJobId": "1",
+  "network": "arc-mainnet",
+  "chainId": 5042,
+  "createdAtIso": "2026-12-30T00:00:00.000Z",
+  "ruleVersion": "judiciary-verify-v5",
+  "adapterVersion": "synthetic",
+  "mode": "SNAPSHOT",
+  "provenance": {
+    "kind": "PROTOCOL_API",
+    "sources": []
+  },
+  "transactions": [],
+  "assertions": [],
+  "derivedTotals": {
+    "asset": "USDC",
+    "grossRewardRaw6": "5000000",
+    "protocolFeeRaw6": "0",
+    "netPayoutRaw6": "0",
+    "refundRaw6": "0"
+  },
+  "verificationChecks": [],
+  "limitations": [
+    "SYNTHETIC EXAMPLE: demonstrates unsupported protocol returning UNKNOWN."
+  ],
+  "reproductionInstructions": [],
+  "integrity": {
+    "algorithm": "SHA-256",
+    "digest": "47925387113e3cd95e5a9da17066e85cfb2f0c638c1a975c755dc8e997e17a63",
+    "canonicalization": "sorted-keys-utf8-v1"
+  }
+}
