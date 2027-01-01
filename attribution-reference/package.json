@@ -1,6 +1,7 @@
 {
   "name": "@judiciary/escrow-attribution-reference",
   "version": "0.2.0",
+  "license": "Apache-2.0",
   "private": true,
   "type": "module",
   "description": "Self-contained, zero-runtime-dependency, database-free reference library for claim-level escrow payment & beneficiary attribution (TypeScript + JavaScript ESM). NOT published to npm yet.",
@@ -17,6 +18,10 @@
     "fixtures",
     "tests",
     "licenses",
+    "LICENSE",
+    "NOTICE",
+    "LICENSE-NOTICE.md",
+    "docs/LICENSE-CC-BY-4.0.txt",
     "README.md",
     "LIMITATIONS.md",
     "PROPOSED-RFC.md"

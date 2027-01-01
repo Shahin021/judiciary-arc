@@ -10,6 +10,6 @@ This repository contains three distinct license scopes:
    - `licenses/THIRD_PARTY_ARCBOUNTY_MIT.txt` (`Sofiia7/ARC`)
    - `licenses/THIRD_PARTY_SIGVARA_MIT.txt` (`RunTimeAdmin/Sigvara`)
    - `licenses/THIRD_PARTY_VIRTUALS_ACP_MIT.txt` (`Virtual-Protocol/agent-commerce-protocol`)
-   - `attribution-reference/fixtures/arcjobs-job1-receipts.json` (`sajal24375-wq/arc-jobs`)
+   - `licenses/THIRD_PARTY_ARCJOBS_MIT.txt` for `attribution-reference/fixtures/arcjobs-job1-receipts.json` (`sajal24375-wq/arc-jobs`)
 
 The private Judiciary Arc backend API, PostgreSQL historical archive, continuous blockchain indexer, reconciliation engine, and operational tooling are **proprietary (all rights reserved)** and are **not** included in this repository.

@@ -2,7 +2,7 @@
 
 > **Standalone, zero-dependency, database-free reference library for claim-level escrow payment & beneficiary attribution.**  
 > **TypeScript + JavaScript (ESM, Node >= 20).** Zero PostgreSQL requirement. Zero dependency on private Judiciary infrastructure. **NOT published to npm yet.**  
-> Judiciary licenses the library code under [Apache-2.0](../LICENSE) and this documentation under [CC BY 4.0](../docs/LICENSE-CC-BY-4.0.txt). Bundled third-party fixtures retain their original MIT licenses. See [NOTICE](../NOTICE).
+> Judiciary licenses the library code under [Apache-2.0](./LICENSE) and this documentation under [CC BY 4.0](./docs/LICENSE-CC-BY-4.0.txt). Bundled third-party fixtures retain their original MIT licenses. See [NOTICE](./NOTICE).
 
 ## Public Interfaces
 

@@ -1,4 +1,5 @@
-// Judiciary Arc — Zero-Dependency Public API Client SDK (Proposed license: Apache-2.0)
+// Judiciary Arc — Zero-Dependency Public API Client SDK
+// SPDX-License-Identifier: Apache-2.0
 
 
 // packages/sdk/src/index.ts

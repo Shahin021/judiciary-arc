@@ -1,5 +1,6 @@
 // Judiciary Arc — Standalone Auditable Verification Runtime (judiciary-verify-v5)
-// Proposed license: Apache-2.0 (pending founder approval). Offline returns SELF_CONSISTENT.
+// SPDX-License-Identifier: Apache-2.0
+// Offline returns SELF_CONSISTENT.
 
 
 // packages/verification/src/index.ts

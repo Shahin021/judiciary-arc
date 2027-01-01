@@ -5,13 +5,14 @@
     "version": "1.0.0-rc.5",
     "description": "Independent, read-only, zero-custody verified economic history API for Arc Mainnet (Chain ID 5042). Anonymous access — no wallet or API key required.",
     "license": {
-      "name": "CC BY 4.0 (Documentation) / Apache-2.0 (Tooling) — Judiciary Arc"
+      "name": "Creative Commons Attribution 4.0 International",
+      "identifier": "CC-BY-4.0"
     }
   },
   "servers": [
     {
-      "url": "https://api.example.invalid",
-      "description": "Replace with deployed Judiciary Arc API origin (no API key or wallet required)"
+      "url": "https://judiciary-arc.vercel.app",
+      "description": "Judiciary Arc public API"
     }
   ],
   "components": {
@@ -424,7 +425,61 @@
         ],
         "responses": {
           "200": {
-            "description": "Status payload"
+            "description": "Historical snapshots report capture-time values separately. Current head and lag are null when unmeasured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "mode": {
+                      "type": "string"
+                    },
+                    "dataAsOfIso": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "liveSyncEnabled": {
+                      "type": "boolean",
+                      "description": "Whether this view uses live indexing."
+                    },
+                    "indexedBlock": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "networkHeadBlock": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "description": "Latest head reported by the live indexer."
+                    },
+                    "syncLagBlocks": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "description": "Measured live lag in blocks."
+                    },
+                    "snapshotHeadAtCapture": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "description": "Head recorded at snapshot capture."
+                    },
+                    "snapshotLagAtCapture": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "description": "Lag recorded at snapshot capture."
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }

@@ -1,6 +1,7 @@
 {
   "name": "judiciary-arc-public",
   "version": "0.9.0-preview.2",
+  "license": "Apache-2.0",
   "private": false,
   "description": "Standalone SDK, evidence verifier (judiciary-verify-v5), attribution reference library, and research documentation for Judiciary Arc.",
   "type": "module",
