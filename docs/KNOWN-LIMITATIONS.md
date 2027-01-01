@@ -13,4 +13,3 @@
 9. **Multi-chain research limits:** ArcBounty, BaseBounty, and NadBounty share one codebase (`Sofiia7/ARC`). Base Mainnet (`8453`) receipt retrieval was rate-limited on public RPCs; Monad Mainnet (`143`) has 3 partial lifecycle receipts (missing original `createBounty` funding txs). `ArcJobs` has no adapter intermediary and only 1 documented demo job.
 10. **No continuous monitoring in snapshot deployment:** The low-cost initial public demo runs in `JUDICIARY_MODE=SNAPSHOT` (`JUDICIARY_STORAGE=snapshot-file`) with zero continuous blockchain polling.
 11. **Zero external integrations or endorsements:** Judiciary Arc is an independent research project and is **not** affiliated with, endorsed by, or integrated into Circle, Arc, ArcBounty, Sigvara, Phlece, or ArcJobs.
-12. **Licensing pending founder sign-off:** No open-source license has been granted yet to Judiciary-original source code. See `LICENSE-PROPOSAL.md`.
